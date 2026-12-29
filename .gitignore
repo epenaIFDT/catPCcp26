@@ -2,3 +2,11 @@
 # (incluye admin-local/ScriptsLocales/): solo debe existir en local, nunca
 # subirse. Ver admin-local/RESUMEN-PROYECTO.md sección 3.
 admin-local/
+
+# Configuración local de Claude Code (documenta detalles internos del panel).
+.claude/
+
+# Listas de trabajo y bloqueos de LibreOffice: los CSV de origen no se
+# publican, sus datos viajan cifrados dentro de data/productos.enc.json.
+*.csv
+.~lock.*#
