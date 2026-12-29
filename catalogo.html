@@ -26,6 +26,12 @@
   <div class="filters-bar">
     <div class="filters-content">
       <div class="filters-row">
+        <div class="pill-filter pill-filter-vigencia" id="vigencia-filter" data-filter="vigencia">
+          <span class="pill-filter-label">Vigencia</span>
+          <button type="button" class="pill-btn active" data-value="si">Vigentes <span id="vigencia-count-si"></span></button>
+          <button type="button" class="pill-btn" data-value="no">No vigentes <span id="vigencia-count-no"></span></button>
+          <button type="button" class="pill-btn" data-value="">Todos</button>
+        </div>
         <div class="filter-dropdown" data-filter="categoria">
           <button type="button" class="filter-dropdown-btn" id="btn-categoria">Categoría <span class="filter-count" id="count-categoria"></span></button>
           <div class="filter-dropdown-panel" id="panel-categoria"></div>

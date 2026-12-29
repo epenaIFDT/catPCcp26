@@ -27,7 +27,8 @@ let activeFilters = {
   wlan: '',
   hdmi: '',
   vga: '',
-  optica: ''
+  optica: '',
+  vigencia: 'si' // por defecto solo vigentes (ver VIGENCIA_DEFAULT)
 };
 
 // key = id usado en el DOM/activeFilters, field = propiedad en specs
@@ -50,6 +51,11 @@ const MULTI_FILTER_KEYS = [
 ];
 
 const BOOL_FILTER_KEYS = ['lan', 'wlan', 'hdmi', 'vga', 'optica'];
+
+// Vigencia usa los mismos 3 estados que los pills ('si', 'no', '' = todos)
+// pero su estado "sin filtrar" es 'si', no '' — por eso va aparte de
+// BOOL_FILTER_KEYS. "p.vigente" lo graba admin-local al publicar.
+const VIGENCIA_DEFAULT = 'si';
 
 // Paginación
 const PAGE_SIZE = 24;
@@ -182,6 +188,13 @@ function productMatchesFilters(p, ctx, skip) {
     // crudo, o un producto con regla de glosario nunca haría match.
     const val = mf.field === null ? p.categoria : getResumenValue(p, mf.field);
     if (!set.has(val)) return false;
+  }
+
+  // Un producto sin la marca (catálogo publicado antes de que existiera) se
+  // trata como vigente, para no dejar el catálogo vacío.
+  if (skip !== 'vigencia') {
+    if (f.vigencia === 'si' && p.vigente === false) return false;
+    if (f.vigencia === 'no' && p.vigente !== false) return false;
   }
 
   if (p.precio < ctx.precioMin || p.precio > ctx.precioMax) return false;
@@ -362,7 +375,7 @@ function setBoolFilter(key, value) {
 }
 
 function clearBoolFilter(key) {
-  activeFilters[key] = '';
+  activeFilters[key] = key === 'vigencia' ? VIGENCIA_DEFAULT : '';
   syncPillUI(key);
   applyFilters();
 }
@@ -382,6 +395,8 @@ function clearAllFilters() {
     activeFilters[key] = '';
     syncPillUI(key);
   });
+  activeFilters.vigencia = VIGENCIA_DEFAULT;
+  syncPillUI('vigencia');
 
   const searchEl = document.getElementById('search-input');
   const minEl = document.getElementById('price-min');

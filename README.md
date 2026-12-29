@@ -27,6 +27,9 @@ necesario para ver o servir el catálogo publicado.
   servidor ni códigos guardados en texto plano.
 - La sesión persiste 90 días en `localStorage` (las sesiones con rol admin
   no vencen).
+- El catálogo muestra por defecto solo los productos vigentes; el filtro
+  "Vigencia" permite ver también los no vigentes. La marca viaja dentro del
+  catálogo cifrado.
 - Opcionalmente, una encuesta obligatoria (`data/encuesta.json`, sin
   cifrar) puede bloquear el acceso al catálogo hasta que el usuario la
   responda una vez.

@@ -62,6 +62,10 @@ function getResumenValue(p, field) {
   return (p.specsResumen && p.specsResumen[field] !== undefined) ? p.specsResumen[field] : p.specs[field];
 }
 
+function getNoVigenteBadge(p) {
+  return p.vigente === false ? '<span class="badge-no-vigente">No vigente</span>' : '';
+}
+
 // Generar HTML de una card (función pura, rápida)
 function generateCardHTML(p) {
   const isSelected = selectedProducts.has(p.id);
@@ -128,7 +132,7 @@ function generateCardHTML(p) {
         </div>
       </div>
       <div class="card-title">${getCardTitle(p)}</div>
-      <div class="card-model">${p.nroParte}</div>
+      <div class="card-model">${p.nroParte} ${getNoVigenteBadge(p)}</div>
       ${specsHTML}
       <div class="card-footer">
         <div class="card-price-block">
@@ -162,7 +166,7 @@ function viewDetail(id) {
       <h2>${getCardTitle(p)}</h2>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
-    <p style="color:var(--text-light);margin-bottom:16px;">${p.nroParte} | ${p.categoria}</p>
+    <p style="color:var(--text-light);margin-bottom:16px;">${p.nroParte} | ${p.categoria} ${getNoVigenteBadge(p)}</p>
     ${p.descripcion ? `<p style="font-size:0.9rem;line-height:1.5;margin-bottom:16px;padding:10px;background:var(--bg);border-radius:8px;">${p.descripcion}</p>` : ''}
     <table style="width:100%;font-size:0.9rem;border-collapse:collapse;">
       ${specRows.map(([key, val]) => `

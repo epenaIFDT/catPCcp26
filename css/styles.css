@@ -449,6 +449,9 @@ body {
   color: white;
 }
 
+/* Vigencia: filtro principal, ocupa su propia fila sobre los demás */
+.pill-filter-vigencia { flex: 1 1 100%; }
+
 /* === CHIPS DE FILTROS ACTIVOS === */
 .active-filters-bar {
   display: none;
@@ -612,6 +615,17 @@ body {
 .card-category-aio            { color: #966a2f; background: rgba(150, 106, 47, 0.10); }
 .card-category-monitor        { color: #55637a; background: rgba(85, 99, 122, 0.10); }
 .card-category-pantalla       { color: #8a3a52; background: rgba(138, 58, 82, 0.10); }
+
+/* Producto fuera de la lista de vigentes (card y modal de detalle) */
+.badge-no-vigente {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #b42318;
+  background: rgba(180, 35, 24, 0.10);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
 
 .card-header-actions {
   display: flex;
@@ -990,6 +1004,9 @@ body {
   .pill-filter-label {
     font-size: 0.9rem;
   }
+
+  .pill-filter-vigencia { flex-wrap: wrap; }
+  .pill-filter-vigencia .pill-filter-label { flex: 1 1 100%; }
 
   .pill-btn {
     flex: 1;

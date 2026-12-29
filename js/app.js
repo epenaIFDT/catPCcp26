@@ -36,10 +36,29 @@ async function initApp() {
   if (minEl) minEl.placeholder = `$${range.min}`;
   if (maxEl) maxEl.placeholder = `$${range.max}`;
 
+  // El filtro por defecto (solo vigentes) se aplica antes del primer render.
+  setupVigenciaFilter();
+  const ctx = getFilterContext();
+  filteredProducts = allProducts.filter(p => productMatchesFilters(p, ctx, null));
+
   renderProducts(true);
   updateSelectAllUI();
   setupEventListeners();
   setupInfiniteScroll();
+}
+
+// Totales en los botones de vigencia. Si el catálogo no trae la marca
+// "vigente", se oculta el control (y el filtro no descarta nada).
+function setupVigenciaFilter() {
+  const control = document.getElementById('vigencia-filter');
+  if (!control) return;
+  if (!allProducts.some(p => typeof p.vigente === 'boolean')) {
+    control.style.display = 'none';
+    return;
+  }
+  const noVigentes = allProducts.filter(p => p.vigente === false).length;
+  document.getElementById('vigencia-count-si').textContent = `(${allProducts.length - noVigentes})`;
+  document.getElementById('vigencia-count-no').textContent = `(${noVigentes})`;
 }
 
 function populateFilters() {
@@ -210,6 +229,10 @@ function renderActiveFilterChips() {
     }
   });
 
+  if (activeFilters.vigencia !== VIGENCIA_DEFAULT) {
+    chips.push({ type: 'bool', key: 'vigencia', label: activeFilters.vigencia === 'no' ? 'No vigentes' : 'Vigentes y no vigentes' });
+  }
+
   container.innerHTML = '';
 
   if (chips.length === 0) {
@@ -348,6 +371,7 @@ function renderProducts(reset = false) {
           <div class="icon">🔍</div>
           <h3>Sin resultados</h3>
           <p>Intenta ajustar los filtros de búsqueda</p>
+          ${noVigentesHintHTML()}
         </div>`;
       updateResultsCount();
       updateLoadMoreButton();
@@ -356,6 +380,17 @@ function renderProducts(reset = false) {
 
     renderNextPage();
   }
+}
+
+// Con "Vigentes" activo, avisa si lo buscado existe pero no está vigente
+// (si no, parecería que el producto no existe en el catálogo).
+function noVigentesHintHTML() {
+  if (activeFilters.vigencia !== 'si') return '';
+  const ctx = getFilterContext();
+  const n = allProducts.filter(p => p.vigente === false && productMatchesFilters(p, ctx, 'vigencia')).length;
+  if (n === 0) return '';
+  return `<p>Hay ${n} producto(s) no vigente(s) que coinciden.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setBoolFilter('vigencia', 'no')">Ver no vigentes</button>`;
 }
 
 function debounce(fn, delay) {
